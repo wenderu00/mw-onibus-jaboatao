@@ -48,3 +48,4 @@ playwright-report
 /public/dados/itinerarios.csv
 scripts/osm/cache/
 public/vendor/
+public/dados/tracado.geojson
