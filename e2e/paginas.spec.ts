@@ -12,6 +12,8 @@ const paginas = [
   "/trajeto/",
   "/trajeto/?de=avenida-barreto-de-menezes&para=rua-cruz-alta",
   "/sobre/",
+  "/mapa/",
+  "/mapa/?linha=041",
 ];
 
 async function abrir(page: Page, caminho: string) {
@@ -50,4 +52,52 @@ test("salvar uma linha a mostra em minhas linhas", async ({ page }) => {
   await abrir(page, "/");
   await expect(page.getByRole("heading", { name: /minhas linhas/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /UR-11/ }).first()).toBeVisible();
+});
+
+test("a busca tolera erro de digitação", async ({ page }) => {
+  await abrir(page, "/");
+  await page.getByLabel("Buscar linha, bairro ou rua").fill("kenedy");
+  await expect(page.getByRole("link", { name: /Presidente Kennedy/ }).first()).toBeVisible();
+});
+
+test("o trajeto mostra as ruas do caminho", async ({ page }) => {
+  await abrir(page, "/trajeto/?de=avenida-barreto-de-menezes&para=rua-cruz-alta");
+  const detalhe = page.locator("details").first();
+  await detalhe.locator("summary").click();
+  await expect(detalhe.getByText("desça aqui")).toBeVisible();
+  await expect(detalhe.getByRole("link", { name: "R. Cruz Alta" })).toBeVisible();
+});
+
+test("o mapa destaca a linha escolhida e lista os pontos", async ({ page }) => {
+  await abrir(page, "/mapa/");
+  await page.getByRole("button", { name: /Linha 041/ }).click();
+  await expect(page).toHaveURL(/linha=041/);
+  await expect(page.getByRole("heading", { name: /Vila Rica → Barra de Jangada/ })).toBeVisible();
+  await expect(page.locator("line.stroke-accent-line").first()).toBeVisible();
+});
+
+test("sitemap, robots, manifest e imagem de compartilhamento", async ({ request }) => {
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBe(true);
+  expect(await sitemap.text()).toContain("/linhas/041/");
+  expect((await request.get("/robots.txt")).ok()).toBe(true);
+  const manifest = await request.get("/manifest.webmanifest");
+  expect((await manifest.json()).display).toBe("standalone");
+  const imagem = await request.get("/linhas/041/opengraph-image");
+  expect(imagem.headers()["content-type"]).toBe("image/png");
+});
+
+test("abre sem internet depois da primeira visita", async ({ page, context }) => {
+  await abrir(page, "/");
+  await page.evaluate(async () => {
+    const registro = await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise((ok) => navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }));
+    return registro.active?.state;
+  });
+  await context.setOffline(true);
+  await page.goto("/linhas/041/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Vila Rica");
+  await page.goto("/trajeto/?de=avenida-barreto-de-menezes&para=rua-cruz-alta");
+  await expect(page.getByRole("heading", { name: /linhas? diretas?/ })).toBeVisible();
+  await context.setOffline(false);
 });

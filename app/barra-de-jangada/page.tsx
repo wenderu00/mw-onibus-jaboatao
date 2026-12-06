@@ -9,6 +9,7 @@ import { formatarNumero } from "@/lib/texto";
 import { withBase } from "@/lib/paths";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/barra-de-jangada/" },
   title: "Barra de Jangada",
   description: "As linhas do transporte complementar de Jaboatão que chegam a Barra de Jangada, de onde vêm e por quais ruas passam.",
 };
@@ -25,6 +26,8 @@ const chegadas = linhasBarra.map((linha) => {
   const terminaEmBarra = pontos.has(ida.trechos.at(-1)!.rua);
   return { linha, ida, caminho, terminaEmBarra };
 });
+
+const passantes = chegadas.filter((c) => !c.terminaEmBarra);
 
 const viagensDia = linhasBarra.reduce((s, l) => s + l.viagens.uteis, 0);
 const viagensDomingo = linhasBarra.reduce((s, l) => s + l.viagens.domingos, 0);
@@ -46,8 +49,13 @@ export default function Barra() {
         description={
           <>
             As linhas que chegam a Barra de Jangada fazem o retorno na <a href={withBase(hrefRua(cruzAlta.slug))}>R. Cruz Alta</a>, passando pela{" "}
-            <a href={withBase(hrefRua(criciuma.slug))}>Av. Criciúma</a>. A 109 não termina aqui: passa pelas duas ruas no caminho entre Curcurana e
-            Guararapes (Cajá).
+            <a href={withBase(hrefRua(criciuma.slug))}>Av. Criciúma</a>.
+            {passantes.map(({ linha, ida }) => (
+              <span key={linha.codigo}>
+                {" "}
+                A {linha.codigo} não termina aqui: passa pelas duas ruas no caminho entre {ida.origem} e {ida.destino}.
+              </span>
+            ))}
           </>
         }
       />

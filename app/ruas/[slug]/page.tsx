@@ -4,6 +4,7 @@ import { Route } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BreadcrumbTrail } from "@/components/ui/breadcrumb";
 import { Placa } from "@/components/linha/placa";
+import { Compartilhar } from "@/components/site/compartilhar";
 import { AvisoDados } from "@/components/site/aviso-dados";
 import { container } from "@/components/site/container";
 import { getLinha, getRua, hrefLinha, hrefRua, ruas, ruasParecidas } from "@/lib/dados";
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${rua.nome}: linhas que passam`,
     description: `Linhas do transporte complementar de Jaboatão que passam por ${rua.nome}: ${rua.linhas.join(", ")}.`,
+    alternates: { canonical: `/ruas/${rua.slug}/` },
   };
 }
 
@@ -74,6 +76,7 @@ export default async function PaginaRua({ params }: Props) {
           <Button asChild variant="secondary">
             <a href={withBase(`/trajeto/?para=${rua.slug}`)}>Chegar aqui saindo de…</a>
           </Button>
+          <Compartilhar titulo={`${rua.nome}: linhas que passam`} texto="Ônibus complementar de Jaboatão" />
         </div>
       </header>
 

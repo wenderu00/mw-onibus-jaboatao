@@ -6,6 +6,7 @@ import { container } from "@/components/site/container";
 import { linhas } from "@/lib/dados";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/linhas/" },
   title: "Todas as linhas",
   description: "As 14 linhas do transporte complementar de Jaboatão, com frota e viagens em dias úteis, sábados e domingos.",
 };

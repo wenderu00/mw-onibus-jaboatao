@@ -1,29 +1,21 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { buscar, indexar } from "@/lib/busca";
 import { SearchInput } from "@/components/ui/search-input";
 import { Placa } from "@/components/linha/placa";
 import { hrefLinha, hrefRua, linhas, ruas } from "@/lib/dados";
-import { semAcento } from "@/lib/texto";
 import { withBase } from "@/lib/paths";
 
-const indiceLinhas = linhas.map((l) => ({ linha: l, texto: semAcento(`${l.codigo} ${Number(l.codigo)} ${l.nome}`) }));
-const indiceRuas = ruas.map((r) => ({ rua: r, texto: semAcento([r.nome, ...r.variantes, ...r.referencias].join(" ")) }));
+const indiceLinhas = indexar(linhas, (l) => [l.codigo, String(Number(l.codigo)), l.nome]);
+const indiceRuas = indexar(ruas, (r) => [r.nome, ...r.variantes, ...r.referencias]);
 
 export function Busca() {
   const [termo, setTermo] = useState("");
-  const consulta = semAcento(termo);
-  const partes = consulta.split(" ").filter(Boolean);
-  const casa = (texto: string) => partes.every((p) => texto.includes(p));
-
   const resultado = useMemo(() => {
-    if (!partes.length) return null;
-    return {
-      linhas: indiceLinhas.filter((i) => casa(i.texto)).map((i) => i.linha),
-      ruas: indiceRuas.filter((i) => casa(i.texto)).map((i) => i.rua),
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [consulta]);
+    if (!termo.trim()) return null;
+    return { linhas: buscar(indiceLinhas, termo), ruas: buscar(indiceRuas, termo) };
+  }, [termo]);
 
   return (
     <div className="flex flex-col gap-4">

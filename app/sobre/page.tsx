@@ -6,6 +6,7 @@ import { fonte, totais } from "@/lib/dados";
 import { withBase } from "@/lib/paths";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sobre/" },
   title: "Sobre os dados",
   description: "De onde vêm os itinerários do transporte complementar de Jaboatão, o que o documento traz, o que não traz e os arquivos para baixar.",
 };

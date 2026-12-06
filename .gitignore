@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 test-results
 playwright-report
+
+# gerados de content/linhas.json por scripts/gerar-dados.mjs
+/public/dados/linhas.json
+/public/dados/linhas.csv
+/public/dados/itinerarios.csv

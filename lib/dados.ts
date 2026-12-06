@@ -190,10 +190,17 @@ export const linhasBarra = linhas.filter((l) => l.passaPorBarra);
 
 export const totais = {
   linhas: linhas.length,
+  comItinerario: linhas.filter((l) => l.sentidos.length).length,
   ruas: ruas.length,
   frota: Object.fromEntries(tiposDia.map(({ id }) => [id, linhas.reduce((s, l) => s + l.frota[id], 0)])) as PorDia,
   viagens: Object.fromEntries(tiposDia.map(({ id }) => [id, linhas.reduce((s, l) => s + l.viagens[id], 0)])) as PorDia,
 };
+
+/** Outras linhas com itinerário que atendem uma das pontas do nome desta ("Beira Rio / Jaboatão" → Jaboatão). */
+export function linhasComMesmaPonta(linha: Linha) {
+  const pontas = new Set(linha.nome.split(" / ").map(chaveRua));
+  return linhas.filter((l) => l.codigo !== linha.codigo && l.sentidos.length && l.nome.split(" / ").some((p) => pontas.has(chaveRua(p))));
+}
 
 export const hrefLinha = (codigo: string) => `/linhas/${codigo}/`;
 export const hrefRua = (s: string) => `/ruas/${s}/`;

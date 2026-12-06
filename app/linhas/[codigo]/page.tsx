@@ -4,13 +4,14 @@ import { Badge } from "@/components/ui/badge";
 import { BreadcrumbTrail } from "@/components/ui/breadcrumb";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Favoritar } from "@/components/linha/favoritar";
+import { Compartilhar } from "@/components/site/compartilhar";
 import { Itinerario } from "@/components/linha/itinerario";
 import { Operacao } from "@/components/linha/operacao";
 import { Placa } from "@/components/linha/placa";
 import { CartaoLinha } from "@/components/linha/cartao-linha";
 import { AvisoDados } from "@/components/site/aviso-dados";
 import { container } from "@/components/site/container";
-import { getLinha, linhas } from "@/lib/dados";
+import { getLinha, linhas, linhasComMesmaPonta, type Linha } from "@/lib/dados";
 import { withBase } from "@/lib/paths";
 
 type Props = { params: Promise<{ codigo: string }> };
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `Linha ${linha.codigo} ${linha.nome}`,
     description: `Itinerário de ida e volta, frota e viagens da linha ${linha.codigo} (${linha.nome}) do transporte complementar de Jaboatão.`,
+    alternates: { canonical: `/linhas/${linha.codigo}/` },
   };
 }
 
@@ -37,6 +39,16 @@ function parecidas(codigo: string) {
     .filter((x) => x.comuns >= 3)
     .sort((a, b) => b.comuns - a.comuns)
     .slice(0, 3);
+}
+
+function semItinerario(linha: Linha) {
+  const base = `A prefeitura informou a frota e as viagens da linha ${linha.codigo}, mas não as ruas por onde ela passa.`;
+  const outras = linhasComMesmaPonta(linha);
+  if (!outras.length) return base;
+  const codigos = outras.map((l) => l.codigo);
+  const lista = codigos.length === 1 ? `a linha ${codigos[0]}` : `as linhas ${codigos.slice(0, -1).join(", ")} e ${codigos.at(-1)}`;
+  const pontas = [...new Set(outras.flatMap((l) => l.nome.split(" / ")).filter((p) => linha.nome.split(" / ").includes(p)))];
+  return `${base} Se você usa essa linha, ${lista} também ${codigos.length === 1 ? "vai" : "vão"} até ${pontas.join(" e ")}.`;
 }
 
 export default async function PaginaLinha({ params }: Props) {
@@ -67,22 +79,30 @@ export default async function PaginaLinha({ params }: Props) {
             </div>
           </div>
         </div>
-        <div>
+        <div className="flex flex-wrap gap-3">
           <Favoritar codigo={linha.codigo} />
+          <Compartilhar titulo={`Linha ${linha.codigo} ${linha.nome}`} texto="Itinerário de ida e volta do ônibus complementar de Jaboatão" />
         </div>
       </header>
 
       <section aria-labelledby="itinerario" className="flex flex-col gap-5">
-        <h2 id="itinerario" className="font-display text-display-sm font-bold text-ink">
-          Itinerário
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="itinerario" className="font-display text-display-sm font-bold text-ink">
+            Itinerário
+          </h2>
+          {linha.sentidos.length > 0 && (
+            <a href={withBase(`/mapa/?linha=${linha.codigo}`)} className="font-mono text-mono-xs">
+              ver no mapa da rede →
+            </a>
+          )}
+        </div>
         {linha.sentidos.length ? (
           <Itinerario linha={linha} />
         ) : (
           <EmptyState
             headingLevel="h3"
             title="O itinerário desta linha não veio no documento"
-            description="A prefeitura informou a frota e as viagens da linha 202, mas não as ruas por onde ela passa. Se você usa essa linha, as linhas 014 e 201 também vão até Jaboatão."
+            description={semItinerario(linha)}
           />
         )}
       </section>

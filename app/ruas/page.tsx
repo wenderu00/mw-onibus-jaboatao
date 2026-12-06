@@ -5,6 +5,7 @@ import { container } from "@/components/site/container";
 import { totais } from "@/lib/dados";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/ruas/" },
   title: "Ruas de A a Z",
   description: "Todas as ruas dos itinerários do transporte complementar de Jaboatão e as linhas que passam por cada uma.",
 };

@@ -7,11 +7,20 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { IconButton } from "@/components/ui/icon-button";
 import { Label } from "@/components/ui/label";
 import { Placa } from "@/components/linha/placa";
+import { Compartilhar } from "@/components/site/compartilhar";
 import { getRua, hrefLinha, hrefRua, linhas, ruas } from "@/lib/dados";
-import { baldeacoes, viagensDiretas, type Viagem } from "@/lib/trajeto";
+import { baldeacoes, percurso, viagensDiretas, type Viagem } from "@/lib/trajeto";
+import { normalizar } from "@/lib/busca";
 import { withBase } from "@/lib/paths";
 
-const opcoes: ComboboxOption[] = ruas.map((r) => ({ value: r.slug, label: r.nome, keywords: [...r.variantes, ...r.referencias] }));
+const opcoes: ComboboxOption[] = ruas.map((r) => ({ value: r.slug, label: r.nome, keywords: [...r.variantes, ...r.referencias, normalizar(r.nome)] }));
+
+/** Ruas depois do embarque até o desembarque, inclusive. */
+function caminho(viagem: Viagem) {
+  const pontos = percurso(viagem.linha);
+  const indice = (p: { sentido: number; ordem: number }) => pontos.findIndex((x) => x.sentido === p.sentido && x.ordem === p.ordem);
+  return pontos.slice(indice(viagem.de) + 1, indice(viagem.para) + 1);
+}
 
 function Trecho({ viagem, rotulo }: { viagem: Viagem; rotulo?: string }) {
   const { linha, de, para } = viagem;
@@ -36,7 +45,23 @@ function Trecho({ viagem, rotulo }: { viagem: Viagem; rotulo?: string }) {
           Desembarque em <a href={withBase(hrefRua(para.rua))}>{para.logradouro}</a>
         </li>
       </ol>
-      <span className="font-mono text-mono-xs text-ink-muted">passa por {viagem.ruas} {viagem.ruas === 1 ? "rua" : "ruas"} no caminho</span>
+      <details className="group text-sm">
+        <summary className="cursor-pointer font-mono text-mono-xs text-ink-muted marker:text-accent-text hover:text-ink">
+          ver {viagem.ruas === 1 ? "a rua" : `as ${viagem.ruas} ruas`} do caminho
+        </summary>
+        <ol className="mt-2 flex flex-col gap-1 pl-1">
+          {caminho(viagem).map((p, i, todas) => (
+            <li key={`${p.sentido}-${p.ordem}`} className="flex flex-wrap items-baseline gap-x-2 text-ink-soft">
+              <span className="w-5 shrink-0 font-mono text-mono-xs text-ink-muted tabular-nums">{i + 1}</span>
+              <a href={withBase(hrefRua(p.rua))} className={i === todas.length - 1 ? "font-medium text-ink" : "text-ink-soft"}>
+                {p.logradouro}
+              </a>
+              {p.marcador === "retorno" && <span className="font-mono text-mono-xs whitespace-nowrap text-accent-text">↺ retorno</span>}
+              {i === todas.length - 1 && <span className="font-mono text-mono-xs text-accent-text">desça aqui</span>}
+            </li>
+          ))}
+        </ol>
+      </details>
     </div>
   );
 }
@@ -110,9 +135,12 @@ export function Planejador() {
         )}
         {pronto && diretas.length > 0 && (
           <section aria-labelledby="diretas" className="flex flex-col gap-4">
-            <h2 id="diretas" className="font-display text-display-sm font-bold text-ink">
-              {diretas.length === 1 ? "1 linha direta" : `${diretas.length} linhas diretas`}
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="diretas" className="font-display text-display-sm font-bold text-ink">
+                {diretas.length === 1 ? "1 linha direta" : `${diretas.length} linhas diretas`}
+              </h2>
+              <Compartilhar titulo={`De ${getRua(de)!.nome} para ${getRua(para)!.nome}`} texto="Linhas do ônibus complementar de Jaboatão" rotulo="Compartilhar trajeto" />
+            </div>
             <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {diretas.map((v) => (
                 <li key={v.linha.codigo} className="rounded-card border border-line bg-surface p-5">
@@ -125,9 +153,12 @@ export function Planejador() {
         {pronto && diretas.length === 0 && trocas.length > 0 && (
           <section aria-labelledby="trocas" className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
-              <h2 id="trocas" className="font-display text-display-sm font-bold text-ink">
-                Nenhuma linha direta. Com uma troca:
-              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 id="trocas" className="font-display text-display-sm font-bold text-ink">
+                  Nenhuma linha direta. Com uma troca:
+                </h2>
+                <Compartilhar titulo={`De ${getRua(de)!.nome} para ${getRua(para)!.nome}`} texto="Linhas do ônibus complementar de Jaboatão" rotulo="Compartilhar trajeto" />
+              </div>
               <p className="max-w-measure text-sm text-ink-soft">
                 A troca é sugerida numa rua por onde as duas linhas passam. O documento não diz onde ficam as paradas: confirme no local antes de descer.
               </p>

@@ -40,6 +40,7 @@ createServer((request, response) => {
     else response.end();
     return;
   }
-  response.setHeader("content-type", types[extname(file)] ?? "application/octet-stream");
+  const tipo = file.endsWith("opengraph-image") ? "image/png" : file.endsWith(".webmanifest") ? "application/manifest+json" : types[extname(file)];
+  response.setHeader("content-type", tipo ?? "application/octet-stream");
   createReadStream(file).pipe(response);
 }).listen(port, () => console.log(`${rootName}/ em http://localhost:${port}`));

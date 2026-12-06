@@ -8,12 +8,14 @@ import { CommandPalette, CommandPaletteItem, CommandPaletteTrigger } from "@/com
 import { CommandGroup } from "@/components/ui/command";
 import { hrefLinha, hrefRua, linhas, ruas } from "@/lib/dados";
 import { withBase } from "@/lib/paths";
+import { normalizar } from "@/lib/busca";
 import { Placa } from "@/components/linha/placa";
 
 export const navLinks = [
   { href: "/", label: "Início" },
   { href: "/linhas/", label: "Linhas" },
   { href: "/trajeto/", label: "Trajeto" },
+  { href: "/mapa/", label: "Mapa" },
   { href: "/ruas/", label: "Ruas" },
   { href: "/barra-de-jangada/", label: "Barra" },
   { href: "/sobre/", label: "Sobre" },
@@ -57,7 +59,7 @@ export function SiteHeader() {
             </CommandGroup>
             <CommandGroup heading="Ruas">
               {ruas.map((r) => (
-                <CommandPaletteItem key={r.slug} value={`rua ${r.nome} ${r.variantes.join(" ")}`} onSelect={() => router.push(hrefRua(r.slug))}>
+                <CommandPaletteItem key={r.slug} value={`rua ${r.nome} ${r.variantes.join(" ")} ${normalizar(r.nome)}`} onSelect={() => router.push(hrefRua(r.slug))}>
                   <span className="flex min-w-0 flex-col">
                     <span className="truncate text-ink">{r.nome}</span>
                     <span className="truncate font-mono text-mono-xs text-ink-muted">linhas {r.linhas.join(" · ")}</span>

@@ -6,6 +6,7 @@ import { AvisoDados } from "@/components/site/aviso-dados";
 import { container } from "@/components/site/container";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/trajeto/" },
   title: "De onde para onde",
   description: "Escolha a rua de saída e a de chegada e veja quais linhas do transporte complementar de Jaboatão levam você até lá.",
 };

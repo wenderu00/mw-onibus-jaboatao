@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowRight, Route, Signpost, Waves } from "lucide-react";
 import { DotGrid } from "@/components/ui/dot-grid";
 import { Kicker } from "@/components/ui/kicker";
@@ -31,6 +32,8 @@ const atalhos = [
     texto: `As ${totais.ruas} ruas dos itinerários e as linhas que passam em cada uma.`,
   },
 ];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Inicio() {
   return (
@@ -81,7 +84,7 @@ export default function Inicio() {
             O sistema num dia útil
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <StatCard label="linhas" value={totais.linhas} detail="13 com itinerário no documento" />
+            <StatCard label="linhas" value={totais.linhas} detail={`${totais.comItinerario} com itinerário no documento`} />
             <StatCard label="ônibus rodando" value={formatarNumero(totais.frota.uteis)} detail={`${totais.frota.domingos} aos domingos`} />
             <StatCard label="viagens por dia" value={formatarNumero(totais.viagens.uteis)} detail={`${formatarNumero(totais.viagens.domingos)} aos domingos`} />
             <StatCard label="ruas atendidas" value={totais.ruas} detail="nos itinerários de ida e volta" />
