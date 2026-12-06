@@ -13,7 +13,6 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     // Worker do MapLibre copiado no build.
-    "public/vendor/**",
   ]),
 ]);
 

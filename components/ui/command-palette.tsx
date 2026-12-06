@@ -143,7 +143,7 @@ export function CommandPaletteTrigger({ label = "Buscar", className, ...props }:
       data-slot="command-palette-trigger"
       aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
       className={cn(
-        "inline-flex h-9 shrink-0 cursor-pointer items-center gap-3 rounded-control whitespace-nowrap border border-line-control bg-ground px-3 text-sm text-ink-muted transition-colors duration-base hover:border-accent-line hover:text-ink",
+        "inline-flex h-9 shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap rounded-control border border-line-control bg-ground px-3 text-sm text-ink-muted transition-colors duration-base hover:border-accent-line hover:text-ink",
         className,
       )}
       {...props}
