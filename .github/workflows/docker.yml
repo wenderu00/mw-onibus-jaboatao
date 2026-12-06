@@ -1,0 +1,19 @@
+name: Docker image
+
+# Imagem para a VPS em https://onibus.marciowendell.com.br/, sem basePath (rotas no repo wenderu00/vps). Workflow em
+# wenderu00/workflows; secrets: VPS_HOST, VPS_USER, VPS_SSH_KEY.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  vps:
+    uses: wenderu00/workflows/.github/workflows/docker-vps.yml@v1.2
+    permissions:
+      contents: read
+      packages: write
+    with:
+      servico: onibus
+      base-path: ""
+    secrets: inherit
