@@ -16,6 +16,11 @@ const paginas = [
   "/mapa/?linha=041",
 ];
 
+// O mapa de fundo vem do OpenFreeMap: no teste fica sem rede, para não depender de serviço externo.
+test.beforeEach(async ({ page }) => {
+  await page.route(/tiles\.openfreemap\.org/, (rota) => rota.abort());
+});
+
 async function abrir(page: Page, caminho: string) {
   await page.goto(caminho, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -68,12 +73,15 @@ test("o trajeto mostra as ruas do caminho", async ({ page }) => {
   await expect(detalhe.getByRole("link", { name: "R. Cruz Alta" })).toBeVisible();
 });
 
-test("o mapa destaca a linha escolhida e lista os pontos", async ({ page }) => {
+test("o mapa desenha as linhas e destaca a escolhida", async ({ page }) => {
   await abrir(page, "/mapa/");
+  await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+  await expect(page.getByText("O mapa de fundo precisa de internet.")).toBeVisible();
   await page.getByRole("button", { name: /Linha 041/ }).click();
   await expect(page).toHaveURL(/linha=041/);
   await expect(page.getByRole("heading", { name: /Vila Rica → Barra de Jangada/ })).toBeVisible();
-  await expect(page.locator("line.stroke-accent-line").first()).toBeVisible();
+  await expect(page.getByText(/das ruas do itinerário foram localizadas/)).toBeVisible();
+  await expect(page.getByText("Av. 03 Cohab II").first()).toBeVisible();
 });
 
 test("sitemap, robots, manifest e imagem de compartilhamento", async ({ request }) => {

@@ -92,7 +92,7 @@ export default async function PaginaLinha({ params }: Props) {
           </h2>
           {linha.sentidos.length > 0 && (
             <a href={withBase(`/mapa/?linha=${linha.codigo}`)} className="font-mono text-mono-xs">
-              ver no mapa da rede →
+              ver no mapa →
             </a>
           )}
         </div>

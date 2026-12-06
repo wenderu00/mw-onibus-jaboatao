@@ -1,0 +1,11 @@
+{
+  "girador-da-estrada-da-batalha": {
+    "modo": "cruzamento"
+  },
+  "girador": {
+    "modo": "cruzamento"
+  },
+  "cruzamento-br-232": {
+    "modo": "cruzamento"
+  }
+}

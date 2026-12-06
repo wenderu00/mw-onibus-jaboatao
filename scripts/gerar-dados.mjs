@@ -1,6 +1,6 @@
 // Gera em public/dados/ as cópias para download a partir de content/linhas.json, a fonte única.
 // Roda antes do dev e do build. O PDF original fica versionado em public/dados/.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const raiz = new URL("../", import.meta.url);
 const texto = readFileSync(new URL("content/linhas.json", raiz), "utf8");
@@ -42,3 +42,12 @@ writeFileSync(new URL("linhas.json", destino), texto);
 writeFileSync(new URL("linhas.csv", destino), csv(linhas));
 writeFileSync(new URL("itinerarios.csv", destino), csv(itinerarios));
 console.log(`public/dados: ${dados.linhas.length} linhas, ${itinerarios.length - 1} trechos`);
+
+// Traçado das linhas sobre o mapa real (gerado à mão por scripts/osm/tracar.mjs) e o worker do
+// MapLibre, servido do próprio site com a versão no nome para o cache não guardar um velho.
+writeFileSync(new URL("tracado.geojson", destino), readFileSync(new URL("content/tracado.geojson", raiz)));
+const maplibre = JSON.parse(readFileSync(new URL("node_modules/maplibre-gl/package.json", raiz), "utf8"));
+const vendor = new URL("public/vendor/", raiz);
+rmSync(vendor, { recursive: true, force: true });
+mkdirSync(vendor, { recursive: true });
+copyFileSync(new URL("node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs", raiz), new URL(`maplibre-gl-worker-${maplibre.version}.js`, vendor));

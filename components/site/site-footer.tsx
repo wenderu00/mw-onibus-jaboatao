@@ -13,7 +13,7 @@ export function SiteFooter() {
           links: [
             { href: withBase("/linhas/"), label: "Todas as linhas" },
             { href: withBase("/trajeto/"), label: "De onde para onde" },
-            { href: withBase("/mapa/"), label: "Mapa da rede" },
+            { href: withBase("/mapa/"), label: "Mapa das linhas" },
             { href: withBase("/ruas/"), label: "Ruas de A a Z" },
             { href: withBase("/sobre/"), label: "Sobre os dados" },
           ],

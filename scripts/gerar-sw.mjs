@@ -25,7 +25,7 @@ for (const pagina of paginas) {
   const html = readFileSync(arquivoDe(pagina), "utf8");
   for (const [, caminho] of html.matchAll(/["'(](\/_next\/static\/[^"'()\s\\]+)/g)) estaticos.add(caminho);
 }
-const extras = ["/404.html", "/manifest.webmanifest", "/icon.svg", "/icones/icone-192.png"].filter((p) => existsSync(new URL(`.${p}`, out)));
+const extras = ["/404.html", "/manifest.webmanifest", "/icon.svg", "/icones/icone-192.png", "/dados/tracado.geojson"].filter((p) => existsSync(new URL(`.${p}`, out)));
 const lista = [...paginas, ...extras, ...[...estaticos].sort()];
 
 // A versão muda quando qualquer arquivo guardado muda.

@@ -1,0 +1,234 @@
+{
+  "osm": "2026-12-06T20:13:49.656Z",
+  "linhas": {
+    "101": [
+      {
+        "sentido": "Jordão → Barra de Jangada",
+        "total": 20,
+        "localizadas": 20,
+        "naoLocalizadas": []
+      },
+      {
+        "sentido": "Barra de Jangada → Jordão",
+        "total": 19,
+        "localizadas": 19,
+        "naoLocalizadas": []
+      }
+    ],
+    "107": [
+      {
+        "sentido": "Coquinho → Barra de Jangada",
+        "total": 13,
+        "localizadas": 12,
+        "naoLocalizadas": [
+          "R. Iatí"
+        ]
+      },
+      {
+        "sentido": "Barra de Jangada → Coquinho",
+        "total": 12,
+        "localizadas": 12,
+        "naoLocalizadas": []
+      }
+    ],
+    "108": [
+      {
+        "sentido": "Sotave → Barra de Jangada",
+        "total": 12,
+        "localizadas": 11,
+        "naoLocalizadas": [
+          "13ª. Trav. Jose Câmara"
+        ]
+      },
+      {
+        "sentido": "Barra de Jangada → Sotave",
+        "total": 10,
+        "localizadas": 9,
+        "naoLocalizadas": [
+          "13ª. Trav. Jose Câmara"
+        ]
+      }
+    ],
+    "109": [
+      {
+        "sentido": "Curcurana → Guararapes (Cajá)",
+        "total": 16,
+        "localizadas": 13,
+        "naoLocalizadas": [
+          "R. Dona Deva",
+          "Rua Córrego das Rosas",
+          "R. do Contorno"
+        ]
+      },
+      {
+        "sentido": "Guararapes (Cajá) → Curcurana",
+        "total": 17,
+        "localizadas": 14,
+        "naoLocalizadas": [
+          "Rua Córrego das Rosas",
+          "R. Dona Deva",
+          "R. do Contorno"
+        ]
+      }
+    ],
+    "114": [
+      {
+        "sentido": "Dom Hélder → Rio das Velhas",
+        "total": 19,
+        "localizadas": 18,
+        "naoLocalizadas": [
+          "R. Serafim Luiz Pinto"
+        ]
+      },
+      {
+        "sentido": "Rio das Velhas → Dom Hélder",
+        "total": 9,
+        "localizadas": 9,
+        "naoLocalizadas": []
+      }
+    ],
+    "115": [
+      {
+        "sentido": "Jardim Piedade → Jardim Muribeca",
+        "total": 15,
+        "localizadas": 13,
+        "naoLocalizadas": [
+          "R. Dr. Waldemir da Cunha Antunes"
+        ]
+      },
+      {
+        "sentido": "Jardim Muribeca → Jardim Piedade",
+        "total": 13,
+        "localizadas": 11,
+        "naoLocalizadas": [
+          "R. Dr. Waldemir da Cunha Antunes"
+        ]
+      }
+    ],
+    "118": [
+      {
+        "sentido": "Marcos Freire → Barra de Jangada",
+        "total": 15,
+        "localizadas": 14,
+        "naoLocalizadas": [
+          "Acesso a Marcos Freire"
+        ]
+      },
+      {
+        "sentido": "Barra de Jangada → Marcos Freire",
+        "total": 13,
+        "localizadas": 12,
+        "naoLocalizadas": [
+          "Acesso a Marcos Freire"
+        ]
+      }
+    ],
+    "123": [
+      {
+        "sentido": "Integração Muribeca → Catamarã",
+        "total": 12,
+        "localizadas": 12,
+        "naoLocalizadas": []
+      },
+      {
+        "sentido": "Catamarã → Integração Muribeca",
+        "total": 13,
+        "localizadas": 13,
+        "naoLocalizadas": []
+      }
+    ],
+    "124": [
+      {
+        "sentido": "Muribeca Rua → Loreto",
+        "total": 11,
+        "localizadas": 10,
+        "naoLocalizadas": [
+          "R. Michelli Ferreira Macedo"
+        ]
+      },
+      {
+        "sentido": "Loreto → Muribeca Rua",
+        "total": 15,
+        "localizadas": 14,
+        "naoLocalizadas": [
+          "R. Michelli Ferreira Macedo"
+        ]
+      }
+    ],
+    "125": [
+      {
+        "sentido": "UR-11 → Barra de Jangada",
+        "total": 17,
+        "localizadas": 16,
+        "naoLocalizadas": [
+          "R. Eriberto Gueiros"
+        ]
+      },
+      {
+        "sentido": "Barra de Jangada → UR-11",
+        "total": 17,
+        "localizadas": 17,
+        "naoLocalizadas": []
+      }
+    ],
+    "201": [
+      {
+        "sentido": "Manassu → Jaboatão",
+        "total": 10,
+        "localizadas": 6,
+        "naoLocalizadas": [
+          "Loteamento Manassú",
+          "Praça Aldagizio Lubambo",
+          "R. João M. da Cunha",
+          "R. Conselheiro José Carlos Felipe"
+        ]
+      },
+      {
+        "sentido": "Jaboatão → Manassu",
+        "total": 10,
+        "localizadas": 6,
+        "naoLocalizadas": [
+          "R. Conselheiro José Carlos Felipe",
+          "R. João M. da Cunha",
+          "Praça Aldagizio Lubambo",
+          "Loteamento Manassú"
+        ]
+      }
+    ],
+    "014": [
+      {
+        "sentido": "Jaboatão → Cavaleiro",
+        "total": 18,
+        "localizadas": 18,
+        "naoLocalizadas": []
+      },
+      {
+        "sentido": "Cavaleiro → Jaboatão",
+        "total": 15,
+        "localizadas": 14,
+        "naoLocalizadas": [
+          "Rua Alberto Lundgren"
+        ]
+      }
+    ],
+    "041": [
+      {
+        "sentido": "Vila Rica → Barra de Jangada",
+        "total": 16,
+        "localizadas": 14,
+        "naoLocalizadas": [
+          "Av. 03 Cohab II",
+          "Estrada Velha dos Guararapes"
+        ]
+      },
+      {
+        "sentido": "Barra de Jangada → Vila Rica",
+        "total": 15,
+        "localizadas": 14,
+        "naoLocalizadas": [
+          "Av. 03 Cohab II"
+        ]
+      }
+    ]
+  }
+}
