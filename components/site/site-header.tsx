@@ -28,7 +28,7 @@ export function SiteHeader() {
 
   return (
     <Navbar
-      collapseBelow="lg"
+      collapseBelow="xl"
       brand={
         <a href={withBase("/")} className="flex min-w-0 items-center gap-3 no-underline">
           <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-control bg-accent text-on-accent">
@@ -68,7 +68,7 @@ export function SiteHeader() {
               ))}
             </CommandGroup>
           </CommandPalette>
-          <ThemeToggle className="hidden lg:inline-flex" />
+          <ThemeToggle className="hidden xl:inline-flex" />
         </>
       }
       menuFooter={<ThemeToggle className="mt-6" />}
