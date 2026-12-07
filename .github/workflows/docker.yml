@@ -47,7 +47,7 @@ jobs:
   vps:
     needs: [testes, nginx]
     if: github.event_name != 'pull_request'
-    uses: wenderu00/workflows/.github/workflows/docker-vps.yml@v1.2
+    uses: wenderu00/workflows/.github/workflows/docker-vps.yml@v1.3
     permissions:
       contents: read
       packages: write
