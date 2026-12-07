@@ -18,6 +18,8 @@ const dados: LinhaMapa[] = linhas
   .filter((l) => l.sentidos.length && porLinha[l.codigo])
   .map((l) => ({ codigo: l.codigo, nome: l.nome, origem: l.sentidos[0].origem, destino: l.sentidos[0].destino, sentidos: porLinha[l.codigo] }));
 
+const foraDoMapa = linhas.filter((l) => !dados.some((d) => d.codigo === l.codigo)).map((l) => l.codigo);
+
 export default function PaginaMapa() {
   return (
     <div className={`${container} flex flex-col gap-8 py-10`}>
@@ -35,6 +37,12 @@ export default function PaginaMapa() {
       <Suspense fallback={<div className="h-[68svh] min-h-[420px] rounded-card border border-line bg-surface sm:h-[600px]" />}>
         <MapaLinhas linhas={dados} />
       </Suspense>
+      {foraDoMapa.length > 0 && (
+        <p className="text-sm text-ink-soft">
+          {foraDoMapa.length > 1 ? `As linhas ${foraDoMapa.join(", ")} não aparecem` : `A linha ${foraDoMapa[0]} não aparece`} no mapa: o itinerário não veio
+          no documento da prefeitura.
+        </p>
+      )}
       <p className="font-mono text-mono-xs text-ink-muted">
         Ruas e mapa de fundo: © colaboradores do OpenStreetMap (ODbL), via OpenFreeMap e OpenMapTiles. Traçado montado em{" "}
         {new Date(resumo.osm).toLocaleDateString("pt-BR")}.

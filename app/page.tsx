@@ -47,6 +47,7 @@ export default function Inicio() {
             <p className="max-w-measure text-lead text-ink-soft">
               Itinerários completos das {totais.linhas} linhas do transporte complementar, ida e volta, com a frota e as viagens de cada dia.
             </p>
+            <p className="font-mono text-mono-xs text-ink-muted">site independente · não é da prefeitura</p>
           </div>
           <div className="flex max-w-3xl flex-col gap-6">
             <Busca />

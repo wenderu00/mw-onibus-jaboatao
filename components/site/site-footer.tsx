@@ -1,6 +1,7 @@
 import { Footer } from "@/components/ui/footer";
 import { linhasBarra } from "@/lib/dados";
 import { withBase } from "@/lib/paths";
+import { urlDadoErrado } from "@/lib/contato";
 
 export function SiteFooter() {
   return (
@@ -16,6 +17,7 @@ export function SiteFooter() {
             { href: withBase("/mapa/"), label: "Mapa das linhas" },
             { href: withBase("/ruas/"), label: "Ruas de A a Z" },
             { href: withBase("/sobre/"), label: "Sobre os dados" },
+            { href: urlDadoErrado(), label: "Encontrou um erro?" },
           ],
         },
         {
@@ -32,7 +34,7 @@ export function SiteFooter() {
           ],
         },
       ]}
-      copyright="feito com o design system MWDS"
+      copyright="código MIT · dados CC BY 4.0 · feito com o design system MWDS"
       backToTop={{ href: "#topo" }}
     />
   );

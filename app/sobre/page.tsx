@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { container } from "@/components/site/container";
-import { fonte, totais } from "@/lib/dados";
+import { dataDosDados, fonte, totais } from "@/lib/dados";
+import { urlDadoErrado } from "@/lib/contato";
 import { withBase } from "@/lib/paths";
 
 export const metadata: Metadata = {
@@ -10,8 +11,6 @@ export const metadata: Metadata = {
   title: "Sobre os dados",
   description: "De onde vêm os itinerários do transporte complementar de Jaboatão, o que o documento traz, o que não traz e os arquivos para baixar.",
 };
-
-const data = new Date(`${fonte.transcritoEm}T12:00:00-03:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 
 const arquivos = [
   { href: "/dados/linhas-sistema-complementar.pdf", nome: "Documento original", formato: "PDF digitalizado, 4 páginas" },
@@ -42,7 +41,7 @@ export default function Sobre() {
 
       <Secao id="origem" titulo="De onde vêm">
         <p>
-          Os itinerários vêm da resposta da Prefeitura do Jaboatão dos Guararapes a um pedido pela Lei de Acesso à Informação (LAI), recebida em {data}. O
+          Os itinerários vêm da resposta da Prefeitura do Jaboatão dos Guararapes a um pedido pela Lei de Acesso à Informação (LAI), recebida em {dataDosDados}. O
           documento, “Linhas do Sistema Complementar”, é um PDF digitalizado de quatro páginas. Ele foi transcrito à mão para os arquivos que este site usa.
         </p>
       </Secao>
@@ -55,7 +54,8 @@ export default function Sobre() {
           </li>
           <li>
             <strong className="text-ink">Não traz:</strong> horários, intervalo entre ônibus, valor da passagem, localização das paradas nem o traçado no
-            mapa. Por isso este site não tem mapa: com só os nomes das ruas não dá para desenhar o trajeto com segurança.
+            mapa. O <a href={withBase("/mapa/")}>mapa das linhas</a> foi montado aqui, ligando os nomes das ruas às ruas do OpenStreetMap: é um
+            traçado aproximado, e os trechos que não deu para localizar aparecem tracejados.
           </li>
           <li>
             O documento não diz se as viagens contam ida e volta separadas. Os números aparecem aqui como a prefeitura informou.
@@ -89,6 +89,32 @@ export default function Sobre() {
             <li key={nota}>{nota}</li>
           ))}
         </ul>
+      </Secao>
+
+      <Secao id="erro" titulo="Encontrou um erro?">
+        <p>
+          Se uma rua, linha ou número não confere, avise pelo <a href={urlDadoErrado()}>formulário no GitHub</a> (precisa de uma conta gratuita). O aviso
+          serve para corrigir este site; para reclamar do serviço de ônibus, procure a prefeitura.
+        </p>
+      </Secao>
+
+      <Secao id="privacidade" titulo="Privacidade">
+        <ul className="flex list-disc flex-col gap-2 pl-5">
+          <li>O site não usa cookies, não tem contas e não mede visitas.</li>
+          <li>As linhas salvas e o tema escolhido ficam guardados só no seu aparelho.</li>
+          <li>
+            No mapa, as imagens das ruas vêm do OpenFreeMap, que recebe o endereço de internet de quem abre o mapa, como qualquer site que entrega
+            arquivos.
+          </li>
+          <li>O botão “mostrar onde estou” só usa a sua localização quando você toca nele, e ela não sai do aparelho.</li>
+        </ul>
+      </Secao>
+
+      <Secao id="licenca" titulo="Licença">
+        <p>
+          O código do site é livre (licença MIT) e os dados transcritos podem ser reaproveitados com crédito (CC BY 4.0). Os arquivos estão no{" "}
+          <a href="https://github.com/wenderu00/mw-onibus-jaboatao">repositório do projeto</a>.
+        </p>
       </Secao>
 
       <section aria-labelledby="baixar" className="flex flex-col gap-4">

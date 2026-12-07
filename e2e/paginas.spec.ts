@@ -84,6 +84,26 @@ test("o mapa desenha as linhas e destaca a escolhida", async ({ page }) => {
   await expect(page.getByText("Av. 03 Cohab II").first()).toBeVisible();
 });
 
+test("avisos antes de divulgar: não oficial, erro, linha fora do mapa", async ({ page }) => {
+  await abrir(page, "/");
+  await expect(page.getByText("site independente · não é da prefeitura")).toBeVisible();
+  const rodape = page.getByRole("contentinfo").getByRole("link", { name: "Encontrou um erro?" });
+  await expect(rodape).toHaveAttribute("href", /github\.com\/wenderu00\/mw-onibus-jaboatao\/issues\/new\?template=dado-errado\.yml/);
+
+  await abrir(page, "/linhas/041/");
+  const erroLinha = page.getByRole("link", { name: "encontrou um erro nesta linha?" });
+  await expect(erroLinha).toHaveAttribute("href", /title=Linha\+041/);
+  await expect(page.getByText(/^dados de \d+ de \w+ de \d{4}/)).toBeVisible();
+
+  await abrir(page, "/sobre/");
+  await expect(page.getByText(/não tem mapa/)).toHaveCount(0);
+  await expect(page.getByText(/antes de publicar/)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Privacidade" })).toBeVisible();
+
+  await abrir(page, "/mapa/");
+  await expect(page.getByText("A linha 202 não aparece no mapa", { exact: false })).toBeVisible();
+});
+
 test("sitemap, robots, manifest e imagem de compartilhamento", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBe(true);

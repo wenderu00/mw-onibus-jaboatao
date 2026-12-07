@@ -76,6 +76,9 @@ export const fonte = {
   notas: bruto.notas,
 };
 
+/** Data em que a prefeitura entregou o documento, por extenso ("6 de dezembro de 2026"). */
+export const dataDosDados = new Date(`${fonte.transcritoEm}T12:00:00-03:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+
 const minusculas = new Set(["de", "da", "do", "das", "dos", "e"]);
 
 /** "CONJ. MARCOS FREIRE/BARRA DE JANGADA" → "Conj. Marcos Freire / Barra de Jangada". */

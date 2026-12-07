@@ -11,7 +11,8 @@ import { Placa } from "@/components/linha/placa";
 import { CartaoLinha } from "@/components/linha/cartao-linha";
 import { AvisoDados } from "@/components/site/aviso-dados";
 import { container } from "@/components/site/container";
-import { getLinha, linhas, linhasComMesmaPonta, type Linha } from "@/lib/dados";
+import { dataDosDados, getLinha, linhas, linhasComMesmaPonta, type Linha } from "@/lib/dados";
+import { urlDadoErrado } from "@/lib/contato";
 import { withBase } from "@/lib/paths";
 
 type Props = { params: Promise<{ codigo: string }> };
@@ -113,6 +114,10 @@ export default async function PaginaLinha({ params }: Props) {
         </h2>
         <Operacao linha={linha} />
         <AvisoDados />
+        <p className="font-mono text-mono-xs text-ink-muted">
+          dados de {dataDosDados} ·{" "}
+          <a href={urlDadoErrado(`Linha ${linha.codigo}: `)}>encontrou um erro nesta linha?</a>
+        </p>
       </section>
 
       {alternativas.length > 0 && (

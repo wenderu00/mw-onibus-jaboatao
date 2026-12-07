@@ -8,7 +8,7 @@
     "Linha 115: o PDF repete um cabeçalho 'SENTIDO: JARDIM PIEDADE / JARDIM MURIBECA' vazio ao final da seção. Ignorado.",
     "Linha 118: o sentido de ida não tem cabeçalho no PDF; o rótulo foi inferido pela ordem (sai de Marcos Freire e termina em Barra de Jangada).",
     "Linha 123: o sentido Catamarã → Integração Muribeca começa na Rua Bosque de Viena, diferente do ponto de retorno da ida (Rua Prof. Silvio Rabelo). Está assim no original.",
-    "Grafias 'Aarão' e 'Arão' Lins de Andrade aparecem misturadas no original e foram mantidas; provavelmente é a mesma rua. Conferir a grafia correta antes de publicar.",
+    "Grafias 'Aarão' e 'Arão' Lins de Andrade aparecem misturadas no original e foram mantidas; provavelmente é a mesma rua.",
     "Correções aplicadas no campo 'logradouro' (o texto do PDF fica em 'original'): Guarrapes, Crisciúma, Areão, Jasus, 'GiradorEstrada', padronização de BR-101/BR-232/BR-408 e maiúsculas iniciais.",
     "'viagens' é a quantidade informada pela prefeitura por tipo de dia; o documento não diz se conta ida e volta separadas. Não há horários.",
     "'passa_por_barra_de_jangada' = itinerário inclui R. Cruz Alta ou Av. Criciúma (pontos de retorno das linhas com 'Barra de Jangada' no nome)."

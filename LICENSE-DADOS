@@ -1,0 +1,19 @@
+Dados transcritos: Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)
+
+Os arquivos em content/ e as cópias em public/dados/ (linhas.json, linhas.csv,
+itinerarios.csv e tracado.geojson) podem ser copiados, adaptados e usados para
+qualquer fim, inclusive comercial, desde que se dê crédito:
+
+    Ônibus complementar de Jaboatão, https://onibus.marciowendell.com.br/
+
+Texto completo da licença: https://creativecommons.org/licenses/by/4.0/legalcode.pt
+
+Origem e outras licenças:
+- O conteúdo das linhas vem da resposta da Prefeitura do Jaboatão dos Guararapes
+  a um pedido pela Lei de Acesso à Informação. O PDF original
+  (public/dados/linhas-sistema-complementar.pdf) é documento público e não é
+  coberto por esta licença.
+- O traçado (tracado.geojson) foi montado com dados do OpenStreetMap,
+  © colaboradores do OpenStreetMap, sob a licença ODbL
+  (https://opendatacommons.org/licenses/odbl/). Quem reaproveitar o traçado
+  deve seguir também a ODbL.

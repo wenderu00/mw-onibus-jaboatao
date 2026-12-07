@@ -1,0 +1,40 @@
+name: Dado errado
+description: Uma rua, linha, frota ou número de viagens que não confere com a realidade.
+title: "Dado errado: "
+labels: ["dado errado"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar. Este site é independente e não é da prefeitura: o aviso serve para corrigir a transcrição e o mapa.
+        Para reclamar do serviço de ônibus, procure a Prefeitura do Jaboatão dos Guararapes.
+  - type: input
+    id: linha
+    attributes:
+      label: Linha
+      description: O número da linha, se o erro for de uma linha.
+      placeholder: "041"
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde está o erro
+      options:
+        - Itinerário (ruas de ida ou volta)
+        - Traçado no mapa
+        - Frota ou número de viagens
+        - Nome de rua ou de bairro
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que está errado
+      description: O que o site mostra e o que deveria mostrar.
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Como você sabe
+      description: Por exemplo, "pego essa linha todo dia" ou um link. Ajuda a conferir antes de mudar.
