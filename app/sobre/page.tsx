@@ -100,13 +100,21 @@ export default function Sobre() {
 
       <Secao id="privacidade" titulo="Privacidade">
         <ul className="flex list-disc flex-col gap-2 pl-5">
-          <li>O site não usa cookies, não tem contas e não mede visitas.</li>
+          <li>O site não usa cookies e não tem contas.</li>
+          <li>
+            Para entender como as páginas são usadas, o site usa o Microsoft Clarity, que registra cliques, rolagem e uma gravação da navegação.
+            Esses dados vão para a Microsoft.
+          </li>
+          <li>A página do mapa fica de fora: nela o Clarity não é carregado.</li>
           <li>As linhas salvas e o tema escolhido ficam guardados só no seu aparelho.</li>
           <li>
             No mapa, as imagens das ruas vêm do OpenFreeMap, que recebe o endereço de internet de quem abre o mapa, como qualquer site que entrega
             arquivos.
           </li>
-          <li>O botão “mostrar onde estou” só usa a sua localização quando você toca nele, e ela não sai do aparelho.</li>
+          <li>
+            O botão “mostrar onde estou” só usa a sua localização quando você toca nele, e ela não sai do aparelho. Como a página do mapa não é gravada,
+            a sua posição também não aparece no Clarity.
+          </li>
         </ul>
       </Secao>
 

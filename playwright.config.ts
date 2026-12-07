@@ -16,8 +16,20 @@ export default defineConfig({
     reducedMotion: "reduce",
   },
   projects: [
-    { name: "celular", use: { colorScheme: "dark", viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true } },
-    { name: "desktop", use: { colorScheme: "light", viewport: { width: 1280, height: 900 } } },
+    { name: "celular", testIgnore: /producao/, use: { colorScheme: "dark", viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true } },
+    { name: "desktop", testIgnore: /producao/, use: { colorScheme: "light", viewport: { width: 1280, height: 900 } } },
+    // O domínio de produção apontado para o servidor local, para testar o que só roda em produção (o Clarity).
+    // Sem HTTPS: a atualização automática para HTTPS do Chrome fica desligada.
+    {
+      name: "producao",
+      testMatch: /producao/,
+      use: {
+        colorScheme: "light",
+        viewport: { width: 1280, height: 900 },
+        baseURL: `http://onibus.marciowendell.com.br:${port}`,
+        launchOptions: { args: ["--host-resolver-rules=MAP onibus.marciowendell.com.br 127.0.0.1", "--disable-features=HttpsUpgrades"] },
+      },
+    },
   ],
   webServer: {
     command: "node scripts/serve-out.mjs",
