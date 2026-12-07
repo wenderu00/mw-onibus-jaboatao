@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { totais } from "@/lib/dados";
 import { RegistrarSW } from "@/components/site/registrar-sw";
+import { Clarity } from "@/components/ui/clarity";
 
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-sans" });
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <SiteFooter />
             <Toaster />
             <RegistrarSW />
+            <Clarity id="zpeavbfwtv" dominio="onibus.marciowendell.com.br" excluir={["/mapa"]} />
           </TooltipProvider>
         </MotionProvider>
       </body>
