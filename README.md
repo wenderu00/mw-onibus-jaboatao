@@ -26,6 +26,8 @@ Analytics: Microsoft Clarity (`components/ui/clarity.tsx`, do registry `@marcio`
 
 Monitor: `.github/workflows/monitor.yml` confere a home, a linha 041 e `/dados/linhas.json` de 15 em 15 minutos. Se algo falha, abre uma issue com o rótulo `site-fora`; quando o site volta, comenta e fecha a mesma issue.
 
+CSP: `docker/csp.conf`, incluída em cada `location` do `docker/nginx.conf`. Os outros cabeçalhos de segurança (HSTS, nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy) vêm do Caddy, no repositório `vps`. Hoje está em modo só relatório (`Content-Security-Policy-Report-Only`): o navegador avisa no console e não bloqueia nada. O servidor dos testes manda o mesmo cabeçalho, e `e2e/csp.spec.ts` e `e2e/csp-producao.spec.ts` aplicam a política em modo de bloqueio: as páginas não podem gerar violação, o mapa precisa abrir com o fundo do OpenFreeMap (stubs na forma do estilo real) e o Clarity precisa carregar e enviar. Para passar a bloquear, troque `Content-Security-Policy-Report-Only` por `Content-Security-Policy` em `docker/csp.conf`. Um host novo (outro mapa de fundo, outro analytics) entra na política e no stub do teste.
+
 Erros nos dados chegam pelas issues, com o formulário `.github/ISSUE_TEMPLATE/dado-errado.yml`, linkado no rodapé, no Sobre e em cada linha.
 
 Deploy: push na `main` publica a imagem `ghcr.io/wenderu00/onibus` (nginx com o `out/`) e atualiza o serviço `onibus` na VPS.

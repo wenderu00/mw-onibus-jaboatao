@@ -16,4 +16,5 @@ FROM nginx:stable-alpine-slim
 # Tira as páginas padrão da imagem (index.html e 50x.html): só o site fica servido.
 RUN rm -rf /usr/share/nginx/html/*
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/csp.conf /etc/nginx/snippets/csp.conf
 COPY --from=build /app/out /usr/share/nginx/html
