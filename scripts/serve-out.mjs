@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 
@@ -29,9 +29,17 @@ function resolveFile(url) {
   return existsSync(file) ? file : null;
 }
 
+// O mesmo cabeçalho de CSP que o nginx do container manda (docker/csp.conf), para os testes valerem para produção.
+const cspConf = readFileSync(new URL("../docker/csp.conf", import.meta.url), "utf8");
+const [, cspHeader, cspValue] = cspConf.match(/^add_header\s+(\S+)\s+"([^"]+)"/m) ?? [];
+if (!cspHeader) throw new Error("docker/csp.conf sem add_header");
+
 if (!existsSync(root)) throw new Error(`${rootName}/ não existe: rode npm run build antes`);
 
 createServer((request, response) => {
+  // Com o cookie csp=aplicar (só os testes de CSP o definem), a mesma política em modo que bloqueia.
+  const aplicar = /(?:^|;\s*)csp=aplicar(?:;|$)/.test(request.headers.cookie ?? "");
+  response.setHeader(aplicar ? "Content-Security-Policy" : cspHeader, cspValue);
   const file = resolveFile(request.url ?? "/");
   if (!file) {
     response.statusCode = 404;
