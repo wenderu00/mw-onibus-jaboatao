@@ -14,10 +14,14 @@ export function commandFilter(value: string, search: string, keywords?: string[]
   return terms.every((term) => haystack.includes(term)) ? 1 : 0;
 }
 
+// data-clarity-mask: o que se digita aqui (e a lista filtrada, que entrega o termo) não aparece nas gravações do
+// Microsoft Clarity. Fica no Command porque o Combobox e a CommandPalette o renderizam num portal, fora do alcance de
+// uma marcação posta por quem os usa. Alteração local sobre o registry @marcio.
 export function Command({ className, filter = commandFilter, ...props }: ComponentProps<typeof CommandPrimitive>) {
   return (
     <CommandPrimitive
       data-slot="command"
+      data-clarity-mask="true"
       filter={filter}
       className={cn("flex h-full w-full flex-col overflow-hidden rounded-control bg-surface text-ink", className)}
       {...props}

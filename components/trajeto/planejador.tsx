@@ -85,8 +85,10 @@ export function Planejador() {
   const diretas = pronto ? viagensDiretas(linhas, de, para) : [];
   const trocas = pronto && diretas.length === 0 ? baldeacoes(linhas, de, para) : [];
 
+  // Saída e chegada podem ser a casa e o trabalho da pessoa: as ruas escolhidas e o resultado ficam mascarados no
+  // Clarity. A busca dentro dos combobox é mascarada no Command (components/ui/command.tsx), que fica num portal.
   return (
-    <div className="flex flex-col gap-8">
+    <div data-clarity-mask="true" className="flex flex-col gap-8">
       <div className="grid grid-cols-1 items-end gap-3 rounded-card border border-line bg-surface p-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:p-6">
         <div className="flex min-w-0 flex-col gap-2">
           <Label id="rotulo-de">Saindo de</Label>

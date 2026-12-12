@@ -1,0 +1,101 @@
+name: Monitor do site
+
+# De 15 em 15 minutos confere se https://onibus.marciowendell.com.br/ responde. Quando algo falha, abre uma issue
+# com o rótulo "site-fora" (o GitHub avisa por e-mail quem acompanha o repositório); quando volta, comenta e fecha a
+# mesma issue. Enquanto a issue estiver aberta, novas falhas não abrem outra. Nada roda na VPS.
+# O job só fica vermelho se o próprio monitor quebrar: a queda é avisada pela issue, não por um e-mail a cada rodada.
+# Agendamentos do GitHub podem atrasar alguns minutos, rodam só na branch padrão e são pausados depois de 60 dias
+# sem atividade no repositório (o GitHub avisa por e-mail; basta reativar em Actions).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://onibus.marciowendell.com.br
+      ROTULO: site-fora
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Requisições à home, a uma linha e aos dados
+        id: checar
+        run: |
+          set -u
+          falhas=""
+
+          # Até 3 tentativas com intervalo, para uma oscilação de rede não virar alerta.
+          baixar() {
+            curl --silent --show-error --location --max-time 20 \
+              --retry 2 --retry-delay 10 --retry-all-errors \
+              --user-agent "monitor-github-actions" \
+              --output "$2" --write-out "%{http_code}" "$SITE$1" 2>"$2.erro"
+          }
+
+          conferir_html() {
+            local caminho="$1" texto="$2" codigo
+            codigo=$(baixar "$caminho" pagina.html) || true
+            if [ "$codigo" != "200" ]; then
+              falhas+="- \`$caminho\`: HTTP ${codigo:-sem resposta} $(tail -n 1 pagina.html.erro | head -c 200)"$'\n'
+            elif ! grep -q "$texto" pagina.html; then
+              falhas+="- \`$caminho\`: HTTP 200, mas sem o texto esperado ($texto)"$'\n'
+            fi
+          }
+
+          conferir_html "/" "Jaboatão"
+          conferir_html "/linhas/041/" "Jaboatão"
+
+          codigo=$(baixar "/dados/linhas.json" linhas.json) || true
+          if [ "$codigo" != "200" ]; then
+            falhas+="- \`/dados/linhas.json\`: HTTP ${codigo:-sem resposta} $(tail -n 1 linhas.json.erro | head -c 200)"$'\n'
+          elif ! jq -e '.linhas | length > 0' linhas.json >/dev/null 2>&1; then
+            falhas+="- \`/dados/linhas.json\`: HTTP 200, mas o JSON não tem as linhas"$'\n'
+          fi
+
+          if [ -n "$falhas" ]; then
+            echo "::warning::Site com falha"
+            printf '%s' "$falhas"
+            echo "fora=true" >> "$GITHUB_OUTPUT"
+            { echo "falhas<<FIM"; printf '%s' "$falhas"; echo "FIM"; } >> "$GITHUB_OUTPUT"
+          else
+            echo "Tudo no ar."
+            echo "fora=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Abrir issue quando o site cai
+        if: steps.checar.outputs.fora == 'true'
+        env:
+          FALHAS: ${{ steps.checar.outputs.falhas }}
+          RODADA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          aberta=$(gh issue list --label "$ROTULO" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$aberta" ]; then
+            echo "Issue #$aberta já está aberta; nada a fazer."
+            exit 0
+          fi
+          gh label create "$ROTULO" --color B60205 --description "Aberta pelo monitor quando o site sai do ar" --force
+          agora=$(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')
+          printf 'O monitor não conseguiu acessar %s em %s (horário de Brasília).\n\n%s\nRodada: %s\n\nEsta issue é fechada sozinha quando o site voltar.\n' \
+            "$SITE" "$agora" "$FALHAS" "$RODADA" > corpo.md
+          gh issue create --title "Site fora do ar desde $agora" --label "$ROTULO" --body-file corpo.md
+
+      - name: Fechar a issue quando o site volta
+        if: steps.checar.outputs.fora == 'false'
+        run: |
+          aberta=$(gh issue list --label "$ROTULO" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$aberta" ]; then
+            exit 0
+          fi
+          agora=$(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')
+          gh issue close "$aberta" --comment "O site voltou: respondeu normalmente em $agora (horário de Brasília)."

@@ -17,8 +17,9 @@ export function Busca() {
     return { linhas: buscar(indiceLinhas, termo), ruas: buscar(indiceRuas, termo) };
   }, [termo]);
 
+  // O termo pode ser a rua onde a pessoa mora: campo e resultados ficam mascarados no Clarity.
   return (
-    <div className="flex flex-col gap-4">
+    <div data-clarity-mask="true" className="flex flex-col gap-4">
       <label htmlFor="busca" className="sr-only">
         Buscar linha, bairro ou rua
       </label>

@@ -22,7 +22,9 @@ npm run build   # export estático em out/
 npm run e2e     # Playwright em out/: sem rolagem horizontal, axe, busca, trajeto e favoritos
 ```
 
-Analytics: Microsoft Clarity (`components/ui/clarity.tsx`, do registry `@marcio`), só no domínio de produção e nunca em `/mapa`. Entrar no mapa com o Clarity já carregado recarrega a página sem ele. O projeto `producao` do Playwright aponta o domínio para o servidor local e intercepta o `clarity.ms`, sem mandar dados.
+Analytics: Microsoft Clarity (`components/ui/clarity.tsx`, do registry `@marcio`), só no domínio de produção e nunca em `/mapa`. Entrar no mapa com o Clarity já carregado recarrega a página sem ele. O projeto `producao` do Playwright aponta o domínio para o servidor local e intercepta o `clarity.ms`, sem mandar dados. O que se digita na busca, no índice de ruas e no trajeto (com os resultados e as ruas escolhidas) fica dentro de `data-clarity-mask` e não aparece nas gravações; `e2e/clarity-mascara.spec.ts` confere a marcação.
+
+Monitor: `.github/workflows/monitor.yml` confere a home, a linha 041 e `/dados/linhas.json` de 15 em 15 minutos. Se algo falha, abre uma issue com o rótulo `site-fora`; quando o site volta, comenta e fecha a mesma issue.
 
 Erros nos dados chegam pelas issues, com o formulário `.github/ISSUE_TEMPLATE/dado-errado.yml`, linkado no rodapé, no Sobre e em cada linha.
 
